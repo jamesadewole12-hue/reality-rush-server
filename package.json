@@ -1,0 +1,19 @@
+{
+  "name": "reality-rush-mp-server",
+  "version": "1.0.0",
+  "description": "Authoritative Node.js WebSocket multiplayer server for REALITY RUSH",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test_server.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: reality-rush-mp-server
+    runtime: node
+    plan: free
+    rootDir: backend/server
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: TICK_RATE_HZ
+        value: "20"
+      - key: MAX_PLAYERS_PER_ROOM
+        value: "4"
+      - key: RECONNECT_GRACE_MS
+        value: "20000"
+      - key: MAX_CONNECTIONS_PER_IP
+        value: "8"
+      - key: MAX_TOTAL_CONNECTIONS
+        value: "500"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: WS_SESSION_SECRET
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
